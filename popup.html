@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glimpse - AI 助手配置</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <div class="popup-header">
+      <h1>Glimpse</h1>
+      <div class="popup-version">v2.0.0</div>
+    </div>
+
+    <div class="popup-content">
+      <div class="config-section">
+        <h2>API 配置</h2>
+        <div class="form-group">
+          <label for="apiUrl">API 地址</label>
+          <input type="text" id="apiUrl" placeholder="https://api.openai.com/v1/chat/completions">
+          <small>支持 OpenAI 格式的 API</small>
+        </div>
+
+        <div class="form-group">
+          <label for="apiKey">API Key</label>
+          <input type="password" id="apiKey" placeholder="sk-...">
+          <button type="button" id="toggleApiKey" class="toggle-btn">👁️</button>
+          <small>您的 API 密钥将安全存储在本地</small>
+        </div>
+
+        <div class="form-group">
+          <label for="model">模型名称</label>
+          <input type="text" id="model" placeholder="gpt-3.5-turbo">
+          <small>例如: gpt-3.5-turbo, gpt-4, claude-3 等</small>
+        </div>
+
+        <div class="form-group">
+          <label for="systemPrompt">系统提示词</label>
+          <textarea id="systemPrompt" placeholder="设置 AI 的角色和行为..."></textarea>
+          <small>例如：你是一个专业的翻译官，请将用户选中的内容翻译成中文</small>
+        </div>
+
+        <button id="saveConfig" class="save-btn">保存配置</button>
+      </div>
+
+        <h2>使用说明</h2>
+        <div class="usage-list">
+          <div class="usage-item">
+            <div class="usage-icon">🖱️</div>
+            <div class="usage-text">
+              <strong>选中文本</strong>
+              <p>在网页上选中任意文字，会自动显示"AI 解释"按钮</p>
+            </div>
+          </div>
+          <div class="usage-item">
+            <div class="usage-icon">🤖</div>
+            <div class="usage-text">
+              <strong>获取洞见</strong>
+              <p>点击按钮后，悬浮窗会显示 AI 对选中内容的回答</p>
+            </div>
+          </div>
+          <div class="usage-item">
+            <div class="usage-icon">✨</div>
+            <div class="usage-text">
+              <strong>自定义提示词</strong>
+              <p>在上方设置系统提示词，让 AI 按你的需求回答</p>
+            </div>
+          </div>
+        </div>
+
+      <div class="test-section">
+        <h2>测试 API</h2>
+        <div class="form-group">
+          <textarea id="testPrompt" placeholder="输入测试问题..."></textarea>
+        </div>
+        <button id="testApi" class="test-btn">测试连接</button>
+        <div id="testResult" class="test-result"></div>
+      </div>
+
+      <div class="status-section">
+        <div id="statusMessage" class="status-message"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
